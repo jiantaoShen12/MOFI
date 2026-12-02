@@ -13,6 +13,8 @@ The historical brain-organoid preprocessing removed day 16 (106 records in the 1
 
 The HSPC CITE-seq time course was used in the 2022 Open Problems competition and later analyzed by [DeMeo et al.](https://doi.org/10.1126/science.adi8577), whose data-availability statement identifies GSE305370. Our prepared input uses donor 31800 at days 2, 4, 7 and 10 (not day 3); it is a filtered subset, not the complete four-donor, five-time-point study.
 
+The Figure 4F input [figure4f_mean_trajectories.csv](figure4f_mean_trajectories.csv) contains only two aggregate predictions at each of ten model times and five displayed doses (−8, −4, 0, +4 and +8) plus the observed means at four sampling days. The predictions come from the archived fine-tuned HSPC fit evaluated on all 8,356 starting cells. The notebook calibrates and replots this summary using the four observed time points.
+
 For kidney organoids, `rna.h5ad` and `atac.h5ad` use the historical manuscript annotations in `obs["cell_type"]`, including `dev`. The corresponding fitted five-class classifier was originally fitted using 60,845 cells; the release contains the 55,177-cell subset.
 
 For the kidney ATAC trajectory panel, the historical full-data model uses 60,845 RNA observations and an ATAC background of 60,845 observations. The release includes only the ten selected 50-dimensional starting cells for this panel, together with the time grid and the background time/cell labels; its fitted UMAP model is provided separately.

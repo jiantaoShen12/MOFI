@@ -27,9 +27,9 @@ Install a compatible NVIDIA driver before running with CUDA. The Windows Sankey 
 
 ## Examples
 
-The notebooks cover a simulation benchmark and four biological datasets. They include figure previews that can be inspected on GitHub before execution. Rerunning the notebooks generates fresh, full-resolution figures locally. Figure 4F also retains the explicitly labelled reference preview from the original notebook.
+The notebooks cover a simulation benchmark and four biological datasets. They include figure previews that can be inspected on GitHub before execution. Rerunning the notebooks generates full-resolution figures locally. Figure 4F replots archived model summary curves and calibrates the zero-dose baseline to the observed means.
 
-Figure 3B uses the manuscript's historical `dev` cell annotations, now included as `cell_type` in both kidney input files, and the corresponding fitted classifier. Figure 5D uses the historical late-versus-early comparison across all retained features. The brain-organoid analysis retains Day 12 and excludes Day 16; some historical figure labels use Day 16 for this position. See [data notes](paper_data/README.md) for source and input details.
+Figure 3B uses the manuscript's historical `dev` cell annotations, included as `cell_type` in both kidney input files, and the corresponding fitted classifier. Figure 4C evaluates the MkP program at 11 doses spanning −8 to +8. Figure 5D compares the reconstructed Day 61 organoid and Day 4 EB endpoints using standardized mean change and weighted rank separation. The brain-organoid analysis retains Day 12 and excludes Day 16. Figure 6D reports the ERBB4 dose response for 41 selected source cells at the infancy endpoint. See [data notes](paper_data/README.md) for source and input details.
 
 To execute a notebook from the command line using an installed Jupyter kernel:
 

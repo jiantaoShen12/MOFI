@@ -23,6 +23,7 @@ env/
 # Large external paper assets and generated analysis outputs
 paper_data/*
 !paper_data/README.md
+!paper_data/figure4f_mean_trajectories.csv
 models/real/
 results/
 validation/
