@@ -27,7 +27,7 @@ Install a compatible NVIDIA driver before running with CUDA. The Windows Sankey 
 
 ## Examples
 
-The notebooks cover a simulation benchmark and four biological datasets. They include figure previews that can be inspected on GitHub before execution. Rerunning the notebooks generates fresh, full-resolution figures locally. Figure 4F also retains the explicitly labelled reference preview from the original notebook; its recalculated CD41 scale remains under investigation.
+The notebooks cover a simulation benchmark and four biological datasets. They include figure previews that can be inspected on GitHub before execution. Rerunning the notebooks generates fresh, full-resolution figures locally. Figure 4F also retains the explicitly labelled reference preview from the original notebook.
 
 Figure 3B uses the manuscript's historical `dev` cell annotations, now included as `cell_type` in both kidney input files, and the corresponding fitted classifier. Figure 5D uses the historical late-versus-early comparison across all retained features. The brain-organoid analysis retains Day 12 and excludes Day 16; some historical figure labels use Day 16 for this position. See [data notes](paper_data/README.md) for source and input details.
 
