@@ -606,9 +606,11 @@ def plot_program_dynamics_curves(
         if not r.empty:
             ax.scatter(r["time"], r["score"], color=color, marker="X", s=42)
     ax.axhline(0.0, color="black", linewidth=0.8, alpha=0.6)
-    ax.set_xlabel("time")
+    ax.set_xlabel(cfg.get("program_time_axis", "time"))
+    if "time_ticks" in cfg:
+        ax.set_xticks(cfg["time_ticks"], cfg["time_labels"])
     ax.set_ylabel("program score (z)")
-    ax.set_title("Mechanism Program Dynamics")
+    ax.set_title(cfg.get("program_title", "Mechanism Program Dynamics"))
     ax.legend(frameon=False, ncol=2, fontsize=8)
     _save_fig(output_path, dpi=int(cfg["dpi"]))
 

@@ -27,9 +27,9 @@ Install a compatible NVIDIA driver before running with CUDA. The Windows Sankey 
 
 ## Examples
 
-The notebooks cover a simulation benchmark and four biological datasets. They include figure previews that can be inspected on GitHub before execution. Rerunning the notebooks generates full-resolution figures locally. Figure 4F replots archived model summary curves and calibrates the zero-dose baseline to the observed means.
+The notebooks cover a simulation benchmark and four biological datasets. Some cells include existing figure previews for inspection on GitHub. Rerunning the notebooks generates the supported figure panels at full resolution. Figure 4F replots archived model summary curves and calibrates the zero-dose baseline to the observed means.
 
-Figure 3B uses the manuscript's historical `dev` cell annotations, included as `cell_type` in both kidney input files, and the corresponding fitted classifier. Figure 4C evaluates the MkP program at 11 doses spanning −8 to +8. Figure 5D compares the reconstructed Day 61 organoid and Day 4 EB endpoints using standardized mean change and weighted rank separation. The brain-organoid analysis retains Day 12 and excludes Day 16. Figure 6D reports the ERBB4 dose response for 41 selected source cells at the infancy endpoint. See [data notes](paper_data/README.md) for source and input details.
+Figure 3B uses the manuscript's historical `dev` cell annotations, included as `cell_type` in both kidney input files, and the corresponding fitted classifier. Figure 3C uses the released RNA stage means for PAX8. Figure 4B illustrates two MkP and six MasP starting cells. Figure 4C evaluates the MkP program at 11 doses spanning −8 to +8. Figure 5D compares the reconstructed Day 61 organoid and Day 4 EB endpoints using standardized mean change and weighted rank separation. The brain-organoid analysis retains Day 12 and excludes Day 16. Figure 6C compares six matched Week 18 sources at 0 and +2 SD. Figure 6D uses all 956 Week 18 starting cells and seven integer ERBB4 shifts from −3 to +3 SD. Notebook 03 computes RNA program scores (Fig. 5B) and PRTG dynamics (Fig. 5C) from the released fit. The exact historical panels require the author-side archived inputs. See [data notes](paper_data/README.md) for source and input details.
 
 To execute a notebook from the command line using an installed Jupyter kernel:
 
@@ -44,12 +44,16 @@ The runner uses the Python environment that invokes it and writes the executed n
 | [Simulation](notebooks/00_simulation_training_and_figure2.ipynb) | Trajectories, potential landscape and growth rates |
 | [Kidney organoids](notebooks/01_gse213152_and_figure3.ipynb) | RNA–ATAC dynamics, cell fates and marker expression |
 | [HSPCs](notebooks/02_hspc_31800_and_figure4.ipynb) | RNA–protein dynamics and MkP perturbation |
-| [Human organoids](notebooks/03_human_organoid_and_figure5.ipynb) | Developmental programs and NKX2-1 dynamics |
+| [Human organoids](notebooks/03_human_organoid_and_figure5.ipynb) | Developmental programs and PRTG dynamics |
 | [Cortical development](notebooks/04_cortical_development_and_figure6.ipynb) | Lineage transitions and ERBB4 perturbation |
 
 ## Simulation runtime
 
 Open `notebooks/00_simulation_training_and_figure2.ipynb` to run the supplied simulation. The recorded simulation training run took approximately **152 seconds** using CUDA. This timing excludes installation and downstream figure generation.
+
+Notebook 00 regenerates the full-data simulation fit. The five-seed holdout boxplots in Fig. 2F and the stVCR and MOSCOT trajectory comparison in Fig. 2G are outside that notebook's coverage.
+
+Notebook 02 computes the molecular response matrices for Fig. 4D–E. The historical class assignments and the enrichment networks are outside its coverage. Notebook 03 reproduces the Fig. 5D scatter coordinates. The pathway enrichment displayed below that scatter is outside its coverage.
 
 ## Code
 
