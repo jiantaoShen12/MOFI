@@ -1,6 +1,6 @@
 # MOFI interactive examples
 
-The website shows simulated and kidney organoid trajectories, together with the paper figures. The browser uses sampled trajectories and illustrative animations; it does not run model inference.
+Explore sampled simulation and kidney organoid trajectories alongside the paper figures.
 
 From the repository root:
 
