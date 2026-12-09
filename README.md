@@ -45,6 +45,16 @@ The runner saves executed notebooks in `results/executed/` and analysis outputs 
 | [Human organoids](notebooks/03_human_organoid_and_figure5.ipynb) | Developmental programs and PRTG dynamics |
 | [Cortical development](notebooks/04_cortical_development_and_figure6.ipynb) | Lineage transitions and ERBB4 perturbation |
 
+## Simulation holdout benchmark
+
+Recompute the Figure 2F and Supplementary Table 1 distances and regenerate the holdout plot.
+
+```bash
+python scripts/simulation/replay_figure2_benchmark.py
+```
+
+The [benchmark guide](datasets/simulation/benchmark/README.md) describes the predictions, reference scores and MOFI refitting commands.
+
 ## Simulation runtime
 
 The recorded CUDA simulation training run took about **152 seconds**.
