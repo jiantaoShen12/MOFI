@@ -319,18 +319,19 @@
       <div class="paper-figure-stack">
 
         <figure class="paper-figure-card">
-          <div class="paper-figure-intro"><p class="figure-kicker">Figure 2</p><h3>Validation of MOFI on simulation benchmark</h3></div>
+          <div class="paper-figure-intro"><p class="figure-kicker">Figure 2</p><h3>Validation of MOFI on a simulation benchmark</h3></div>
           <img src="assets/Figure2.png" alt="Simulation" />
           <figcaption>
             <details class="figure-caption">
               <summary>Figure 2 Caption</summary>
               <div class="caption-body">
-                <p><strong>Validation of MOFI on simulation benchmark.</strong></p>
-                <p><span class="caption-label">(A)</span> Schematic of the regulatory interactions used to generate the simulation datasets. The network defines the causal relationships between variables X, Y, and I, governed by a state-independent potential landscape Z.</p>
-                <p><span class="caption-label">(B–C)</span> Multi-omics snapshots with divergent dynamics. Temporal snapshots of cell evolution in (B) Omics 1 (X,Y) and (C) Omics 2 (X,Y,Z). The system captures two distinct lineages. In the landscape, the dark blue circle represents a repulsive potential field.</p>
-                <p><span class="caption-label">(D)</span> The dynamics learned by our MOFI solver.</p>
-                <p><span class="caption-label">(E)</span> Evaluation of growth rate estimation. Comparison between the predicted growth rates inferred by MOFI (left) and the ground truth (right).</p>
-                <p><span class="caption-label">(F)</span> Benchmarking against baseline methods. Quantitative and qualitative comparison of MOFI against Moscot and stVCR.</p>
+                <p><strong>Validation of MOFI on a simulation benchmark.</strong></p>
+                <p><span class="caption-label">(A)</span> Schematic of the regulatory interactions used to generate simulation datasets. The network defines the causal relationships among variables X, Y, and I, governed by a state-dependent potential landscape Z.</p>
+                <p><span class="caption-label">(B–C)</span> Multi-omics snapshots with divergent dynamics. Temporal snapshots of cell evolution in (B) omics 1 (X, Y) and (C) omics 2 (X, Y, Z). The system captures two distinct lineages. In the landscape, the dark blue circle represents a repulsive potential field.</p>
+                <p><span class="caption-label">(D)</span> Dynamics learned by MOFI.</p>
+                <p><span class="caption-label">(E)</span> Evaluation of growth rate estimation. Comparison of the growth rates inferred by MOFI (left) and the ground truth (right).</p>
+                <p><span class="caption-label">(F)</span> Holdout evaluation of trajectory reconstruction under two missing-data paradigms. MOFI (blue) and direct concatenation baseline (orange) are compared via Wasserstein-1 (W1) distance across five independently trained models (seeds 22–26); green triangles mark the deterministic Moscot pairwise optimal transport reference. Lower W1 indicates better distribution recovery. The top two panels share the same dual-omics holdout design: one intermediate time point (t = 1, 2, 3) is removed from both omics during training. Top left. Evaluated in omics 1 (2D) space. MOFI outperforms direct concatenation baseline at t = 2 and t = 3, with near-equivalent performance at t = 1. Top right. Evaluated in omics 2 space. Bottom. Time point holdout restricted to a single omics, with the other omics fully observed across all time points. Two scenarios are tested: t = 2 evaluated in omics 1, t = 1–3 evaluated in omics 2.</p>
+                <p><span class="caption-label">(G)</span> Trajectories reconstructed by direct concatenation baseline and Moscot.</p>
               </div>
             </details>
           </figcaption>
@@ -343,29 +344,31 @@
               <summary>Figure 3 Caption</summary>
               <div class="caption-body">
                 <p><strong>MOFI reconstructs the dynamic fate of kidney organoid differentiation.</strong></p>
-                <p><span class="caption-label">(A)</span> Synchronized RNA-ATAC temporal trajectories. Multi-modal dynamic modeling of kidney organoid differentiation from Day 7 to Day 26. Left: Inferred multi-omics velocity fields for RNA and ATAC modalities. Right: Continuous-time state trajectories simulated by MOFI, overlaid on top of discrete experimental snapshots (gray background). The "Sync Transport" lines highlight the temporal coupling between the two modalities.</p>
-                <p><span class="caption-label">(B)</span> Cell-type fate dynamics. Predicted continuous cell-type proportions (lines) vs. observed discrete data (crosses), capturing the transition from NPCs to Dev to specialized lineages (PT, LOH DN, and POD).</p>
-                <p><span class="caption-label">(C)</span> Gene and chromatin dynamics. Predicted profiles (lines) vs. experimental ground truth (crosses) for marker genes (HNF1B, EYA1, and PAX8), showing high temporal fidelity across both RNA and ATAC modalities.</p>
-                <p><span class="caption-label">(D–E)</span> UMAP state trajectories. UMAP visualizations of generated trajectories (colored by time) projected onto the real data manifold for (D) RNA and (E) ATAC.</p>
-                <p><span class="caption-label">(F)</span> Predicted growth rates visualized on the RNA UMAP, representing the unified proliferative potential shared across both multi-omics.</p>
+                <p><span class="caption-label">(A)</span> Synchronized RNA–ATAC temporal trajectories. Multi-omics dynamic modeling of kidney organoid differentiation from Day 7 to Day 26. Left: Inferred multi-omics velocity fields for RNA and ATAC omics. Right: Continuous-time state trajectories simulated by MOFI, overlaid on discrete experimental snapshots (gray background). The lines highlight the temporal coupling between the two omics.</p>
+                <p><span class="caption-label">(B)</span> Cell type fate dynamics. Predicted continuous cell type proportions (lines) vs. observed discrete data (crosses), capturing the transition from NPCs to Dev to specialized lineages (PT, combined LOH/DN, and POD).</p>
+                <p><span class="caption-label">(C)</span> Gene and chromatin dynamics. Predicted profiles (lines) vs. observed experimental values (crosses) for marker genes (HNF1B, EYA1, and PAX8), showing high temporal fidelity across both RNA and ATAC omics. EYA1 chromatin accessibility marks early nephron progenitors, PAX8 tracks pan-nephron epithelial specification across RNA and ATAC, and HNF1B marks tubular differentiation.</p>
+                <p><span class="caption-label">(D–E)</span> UMAP state trajectories. UMAP visualizations of generated trajectories (colored by time) projected onto the observed data manifold for</p>
+                <p><span class="caption-label">(D)</span> RNA and</p>
+                <p><span class="caption-label">(E)</span> ATAC.</p>
+                <p><span class="caption-label">(F)</span> Predicted growth rates visualized on the RNA UMAP, representing the shared growth rate across omics.</p>
               </div>
             </details>
           </figcaption>
         </figure>
         <figure class="paper-figure-card">
-          <div class="paper-figure-intro"><p class="figure-kicker">Figure 4</p><h3>In silico predictive modeling and cross-omics transformation analysis of HSPC differentiation</h3></div>
+          <div class="paper-figure-intro"><p class="figure-kicker">Figure 4</p><h3>In silico perturbation modeling and cross-omics transformation analysis of HSPC differentiation</h3></div>
           <img src="assets/Figure4.png" alt="Hematopoiesis" />
           <figcaption>
             <details class="figure-caption">
               <summary>Figure 4 Caption</summary>
               <div class="caption-body">
-                <p><strong>In silico predictive modeling and cross-omics transformation analysis of HSPC differentiation.</strong></p>
-                <p><span class="caption-label">(A)</span> Generation of unseen time points. MOFI generates continuous snapshots for Days 3, 5, 6, 8, and 9 (dashed boxes) by interpolating between experimental RNA-Protein snapshots at Days 2, 4, 7, and 10 (solid boxes), capturing the fluid transition of hematopoietic stem and progenitor cells (HSPCs).</p>
-                <p><span class="caption-label">(B)</span> Perturbation-induced shifts in HSC fate trajectories. Simulation of HSC differentiation under perturbations of MkP-promoting genes. Positive (+) perturbation accelerates differentiation toward the MkP lineage, while Negative (–) perturbation redirects HSCs toward alternative fates by inhibiting MkP commitment.</p>
-                <p><span class="caption-label">(C)</span> Proportion changes at Day 10. Heatmap illustrates cell-type composition changes under varying perturbation intensities of MkP-promoting genes.</p>
-                <p><span class="caption-label">(D)</span> Gene-to-Protein transformation programs. Left: UMAP embedding of the gene-to-protein transformation matrix. Genes are clustered into six classes (Classes 1–6) via KNN based on their cross-omics transformation strength, highlighting high-influence markers from Class 1. Right: Functional enrichment network for Class 1 genes.</p>
-                <p><span class="caption-label">(E)</span> Protein-to-Gene transformation programs. Clustering of proteins based on their transformation impact on transcriptomic states.</p>
-                <p><span class="caption-label">(F)</span> RNA-to-protein perturbation dynamics. The protein-decoder output layer is calibrated against CD41 trajectory targets, while the ODE and PCA reconstruction remain fixed. The five ITGA2B perturbation scores are then re-integrated to obtain the response curves.</p>
+                <p><strong>In silico perturbation modeling and cross-omics transformation analysis of HSPC differentiation.</strong></p>
+                <p><span class="caption-label">(A)</span> Interpolated RNA–protein snapshots. MOFI generates continuous snapshots for Days 3, 5, 6, 8, and 9 (dashed boxes) by interpolating between experimental RNA–protein snapshots at Days 2, 4, 7, and 10 (solid boxes), capturing the fluid transition of hematopoietic stem and progenitor cells (HSPCs). Abbreviations: HSCs, hematopoietic stem cells; EryP, erythroid progenitor; NeuP, neutrophil progenitor; MasP, mast cell progenitor; MkP, megakaryocyte progenitor; MoP, monocyte progenitor.</p>
+                <p><span class="caption-label">(B)</span> Perturbation-induced shifts in HSC fate trajectories. Simulation of HSC differentiation under perturbations of MkP-associated genes. Positive (+) perturbation increased the predicted allocation of simulated HSC trajectories toward the MkP lineage, while negative (–) perturbation shifted the simulated HSC trajectories away from MkP-associated states.</p>
+                <p><span class="caption-label">(C)</span> Proportion changes at Day 10. Heatmap illustrates cell type composition changes relative to the unperturbed baseline (z = 0) across signed perturbation strengths (z = −8 to +8 SD) for MkP-associated genes.</p>
+                <p><span class="caption-label">(D)</span> Gene-to-protein transformation programs. Left: UMAP embedding of the gene-to-protein transformation matrix. Genes are clustered into six classes (Classes 1–6) based on their cross-omics transformation profiles, highlighting high-influence genes in class 1. Right: Functional enrichment network for class 1 genes.</p>
+                <p><span class="caption-label">(E)</span> Protein-to-gene transformation programs. Clustering of proteins based on protein-to-gene transformation profiles across transcriptomic states.</p>
+                <p><span class="caption-label">(F)</span> ITGA2B vs CD41 dynamics under ITGA2B perturbation. Predicted expression/abundance levels for ITGA2B (RNA) and CD41 (protein) under signed RNA-level perturbations (z = −8 to +8 SD).</p>
               </div>
             </details>
           </figcaption>
@@ -378,28 +381,28 @@
               <summary>Figure 5 Caption</summary>
               <div class="caption-body">
                 <p><strong>MOFI reconstructs the dynamic fate of human brain organoids.</strong></p>
-                <p><span class="caption-label">(A)</span> Synchronized RNA-ATAC temporal trajectories. Multi-modal dynamic modeling of brain organoid differentiation from Day 4 to Day 61. Left: Inferred multi-omics velocity fields for RNA and ATAC modalities. Right: Continuous-time state trajectories simulated by MOFI, overlaid on top of discrete experimental snapshots (gray background).</p>
-                <p><span class="caption-label">(B)</span> Multi-omics stage dynamics. Comparison of temporal program scores (z-scores) between Real data (crosses) and MOFI generations (lines).</p>
-                <p><span class="caption-label">(C)</span> Temporal value for NKX2-1 in RNA and ATAC. MOFI-predicted trajectories (lines) closely follow the experimental values for both RNA expression (blue circles) and chromatin accessibility (red diamonds).</p>
-                <p><span class="caption-label">(D)</span> Differential expression analysis: Organoid vs. EB. Volcano plots showing simulated differential analysis in RNA (top) and ATAC (bottom) between the organoid and EB stages. Key genes are highlighted, with down-expression (left) and up-expression (right) markers corresponding to the functional pathways listed below.</p>
-                <p><span class="caption-label">(E)</span> Latent state trajectories. Reconstructed continuous trajectories (lines) projected onto the experimental cell-type manifold for RNA (left) and ATAC (right).</p>
-                <p><span class="caption-label">(F)</span> Inferred multi-omics growth fields. Spatial distribution of predicted growth rates visualized on RNA (left) and ATAC (right) UMAPs.</p>
+                <p><span class="caption-label">(A)</span> Synchronized RNA–ATAC temporal trajectories. Multi-omics dynamic modeling of human brain organoid development from Day 4 to Day 61. Left: Inferred multi-omics velocity fields for RNA and ATAC omics. Right: Continuous-time state trajectories simulated by MOFI, overlaid on discrete experimental snapshots (gray background).</p>
+                <p><span class="caption-label">(B)</span> Multi-omics stage dynamics. Comparison of temporal program scores (z-scores) between real data (crosses) and MOFI reconstruction (lines).</p>
+                <p><span class="caption-label">(C)</span> Temporal dynamics for PRTG in RNA and ATAC. MOFI-predicted trajectories follow the experimental values across ten sampled days for both RNA expression (blue solid line and circles, left axis) and ATAC gene activity (red dashed line and diamonds, right axis).</p>
+                <p><span class="caption-label">(D)</span> Stage-associated feature shifts: Organoid vs. EB. Scatter plots show rank separation versus standardized mean change (SD) in RNA (top) and ATAC (bottom) between the organoid and EB stages. Key genes are highlighted, with down-regulated (left) and up-regulated (right) markers corresponding to the functional pathways listed below.</p>
+                <p><span class="caption-label">(E)</span> Reconstructed state trajectories. Reconstructed continuous trajectories (lines) projected onto the experimental cell type manifold for RNA (left) and ATAC (right).</p>
+                <p><span class="caption-label">(F)</span> Inferred multi-omics growth rate. Spatial distribution of predicted growth rates visualized on RNA (left) and ATAC (right) UMAPs.</p>
               </div>
             </details>
           </figcaption>
         </figure>
         <figure class="paper-figure-card">
-          <div class="paper-figure-intro"><p class="figure-kicker">Figure 6</p><h3>In silico lineage and predictive modeling analysis of Human Cerebral cortex</h3></div>
+          <div class="paper-figure-intro"><p class="figure-kicker">Figure 6</p><h3>In silico lineage reconstruction and perturbation modeling in the human cerebral cortex</h3></div>
           <img src="assets/Figure6.png" alt="Cortex" />
           <figcaption>
             <details class="figure-caption">
               <summary>Figure 6 Caption</summary>
               <div class="caption-body">
-                <p><strong>In silico lineage and predictive modeling analysis of Human Cerebral cortex.</strong></p>
-                <p><span class="caption-label">(A)</span> Generation of unseen time points. MOFI generates continuous snapshots for Weeks 18.5, 21, 23.5, unseen 24 and 38 (dashed boxes) by interpolating between experimental RNA-Protein snapshots at Days 18, 19, 21, 24, and 52 (solid boxes).</p>
-                <p><span class="caption-label">(B)</span> Multi-stage lineage Sankey diagram. Left: The ground-truth lineage hierarchy. Right: Sankey visualization illustrating the dynamic shift in cell-type proportions and their predicted ancestral origins across developmental stages. The flow width represents the transport intensity between consecutive time points.</p>
-                <p><span class="caption-label">(C)</span> Perturbation-induced fate shifts. Comparison of simulated trajectories between the real scenario (left) and ERBB4 over-expression (right) across RNA and ATAC modalities.</p>
-                <p><span class="caption-label">(D)</span> Lineage composition under perturbation intensity. Heatmap showing cell-type proportions at Week 52 under a gradient of perturbation intensities (z-score) for IN-MGE-promoting genes.</p>
+                <p><strong>In silico lineage reconstruction and perturbation modeling in the human cerebral cortex.</strong></p>
+                <p><span class="caption-label">(A)</span> Interpolated RNA–ATAC snapshots. MOFI generates continuous snapshots for Weeks 18.5, 21, 23.5, and 38 (dashed boxes) by interpolating between experimental RNA–ATAC snapshots at Weeks 18, 19, 23, 24, and in Year 1 (infancy; solid boxes).</p>
+                <p><span class="caption-label">(B)</span> Multi-stage lineage Sankey diagram. Left: The reference lineage hierarchy. Right: Sankey visualization illustrating the dynamic shift in cell type proportions and modeled state transitions across developmental stages. The flow width represents the transport intensity between consecutive time points.</p>
+                <p><span class="caption-label">(C)</span> Perturbation trajectories. Comparison of simulated trajectories for six matched week-18 starting cells between the unperturbed simulation (left, z = 0) and simulated ERBB4 increase (right, z = +2) across RNA and mapped ATAC spaces.</p>
+                <p><span class="caption-label">(D)</span> Year 1 cell type proportions under ERBB4 perturbation. Heatmap showing cell type proportions at Year 1 across seven signed ERBB4 shifts (z = −3 to +3 SD) over all week-18 starting cells.</p>
               </div>
             </details>
           </figcaption>
