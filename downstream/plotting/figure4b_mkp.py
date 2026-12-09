@@ -18,9 +18,9 @@ from CytoBridge.tl.analysis_dense_time import (
 )
 
 DOSES = (8, 0, -8)
-STARTING_ROWS = (7718, 6222, 1678, 593, 6939, 4080, 8289, 1861)
-STARTING_TYPES = ("HSC", "HSC", "MasP", "MasP", "MasP", "MasP", "MkP", "MasP")
-HIGHLIGHTED_HSC_ROW = 7718
+STARTING_ROWS = (5350, 5317, 6115, 1020, 1411, 7781, 3427, 254)
+STARTING_TYPES = ("HSC", "HSC", "MkP", "MkP", "MasP", "MkP", "MasP", "MasP")
+HIGHLIGHTED_HSC_ROW = 5350
 PROGRAM = ("ITGA2B", "GP1BA", "PF4", "PPBP")
 BACKGROUND_COLORS = {
     "HSC": "#83c3ae",
