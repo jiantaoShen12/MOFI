@@ -25,9 +25,11 @@ The release includes the fitted cell-type classifiers. For brain organoids, the 
 
 The kidney ATAC UMAP includes the 50-dimensional reference data, search index and fitted 2D embedding used for projection.
 
-### Fig. 5 RNA programs and PRTG
+### Fig. 5 developmental programs and PRTG
 
-The [brain organoid notebook](../notebooks/03_human_organoid_and_figure5.ipynb) plots RNA programs and PRTG from the released fit. To plot the manuscript panels from their archived inputs, set `MOFI_FIGURE5_ARCHIVE` to a directory containing `program_pred.csv`, `program_real.csv`, `daily_latent_means.csv` and `prtg_decoders.csv`. The last two tables store the per-stage PCA means from the 63-source fit and the PRTG loadings.
+[figure5b_program_scores.csv](figure5b_program_scores.csv) contains the original per-assay program scores used to construct the manuscript Fig. 5B. It contains observations at all ten sampled stages and reconstructions at nineteen model times. The three programs are scored separately in RNA expression and ATAC gene activity, using the gene sets for each assay in [the analysis configuration](../configs/analysis/ho.yaml). Fig. 5B takes the arithmetic mean of the two z-scores for each program, time and source (observed or reconstructed).
+
+The [brain organoid notebook](../notebooks/03_human_organoid_and_figure5.ipynb) computes those means from the public score table and displays the manuscript panel. Fig. 5C uses the released fit by default. For the manuscript Fig. 5C, set `MOFI_FIGURE5_ARCHIVE` to a directory containing `daily_latent_means.csv` and `prtg_decoders.csv` from the 63-source fit.
 
 ### Cortical Fig. 6 perturbation
 
