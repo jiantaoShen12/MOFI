@@ -703,7 +703,7 @@ def _plot_slice_grid(
         2,
         len(display),
         figsize=(2.45 * len(display), 5.8),
-        dpi=900,
+        dpi=300,
         gridspec_kw={"hspace": 0.28, "wspace": 0.10},
     )
 
@@ -797,9 +797,10 @@ def _plot_slice_grid(
     png_path = output_dir / "time_slice_panels.png"
     pdf_path = output_dir / "time_slice_panels.pdf"
     svg_path = output_dir / "time_slice_panels.svg"
+    # Limit the raster buffers for the scatter layers embedded in the vector exports.
+    fig.savefig(pdf_path, bbox_inches="tight", dpi=300)
+    fig.savefig(svg_path, bbox_inches="tight", dpi=300)
     fig.savefig(png_path, bbox_inches="tight", dpi=900)
-    fig.savefig(pdf_path, bbox_inches="tight")
-    fig.savefig(svg_path, bbox_inches="tight")
     plt.close(fig)
     return {"png": str(png_path), "pdf": str(pdf_path)}
 
