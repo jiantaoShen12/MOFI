@@ -590,11 +590,9 @@ def plot_program_dynamics_curves(
     if len(programs) == 0:
         raise _FigureSkip("no programs to plot")
 
-    default_colors = _pick_colors(len(programs), cmap_name="tab20")
-    program_colors = cfg.get("program_colors", {})
+    colors = _pick_colors(len(programs), cmap_name="tab20")
     fig, ax = plt.subplots(figsize=(9.2, 5.0))
-    for default_color, program in zip(default_colors, programs):
-        color = program_colors.get(program, default_color)
+    for color, program in zip(colors, programs):
         p = pred[pred["program"].astype(str) == program].sort_values("time")
         if p.empty:
             continue
