@@ -187,12 +187,30 @@ function getPositionsAtTime(trajData, timeFloat) {
 /* ── Data Cache ─────────────────────────────────────────────────────── */
 const dataCache = {};
 
-async function loadJSON(path) {
-  if (dataCache[path]) return dataCache[path];
-  const resp = await fetch(path);
-  const data = await resp.json();
-  dataCache[path] = data;
-  return data;
+function loadJSON(path) {
+  if (!dataCache[path]) {
+    dataCache[path] = fetchDemoJSON(path).catch((error) => {
+      delete dataCache[path];
+      throw error;
+    });
+  }
+  return dataCache[path];
+}
+
+async function fetchDemoJSON(path) {
+  const read = async (url, timeout) => {
+    const response = await fetch(url, { signal: AbortSignal.timeout(timeout) });
+    if (!response.ok) throw new Error(`Could not load ${url}: HTTP ${response.status}`);
+    return response.json();
+  };
+
+  try {
+    return await read(path, 15000);
+  } catch {
+    const retry = new URL(path, document.baseURI);
+    retry.searchParams.set("retry", Date.now().toString());
+    return read(retry, 30000);
+  }
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -373,8 +391,8 @@ class SimuViewer {
 
   async loadData() {
     const [traj2d, traj3d, decor, tSurface] = await Promise.all([
-      loadJSON("demo_data/simu/ode_trajectories.json"),
-      loadJSON("demo_data/simu/ode_trajectories_3d.json"),
+      loadJSON("demo_data/simu/ode_trajectories.json?v=906f6cd0"),
+      loadJSON("demo_data/simu/ode_trajectories_3d.json?v=abb200f9"),
       loadJSON("demo_data/simu/decorative_trajectories.json"),
       loadJSON("demo_data/simu/t_surface.json"),
     ]);
@@ -737,7 +755,7 @@ class KidneyViewer {
       loadJSON("demo_data/kidney/traj_sample_atac.json?v=016e5cc6"),
       loadJSON("demo_data/kidney/decorative_traj_rna.json"),
       loadJSON("demo_data/kidney/decorative_traj_atac.json"),
-      loadJSON("demo_data/kidney/background.json"),
+      loadJSON("demo_data/kidney/background.json?v=75934298"),
       loadJSON("demo_data/kidney/proportions_continuous.json"),
       loadJSON("demo_data/kidney/traj_selection_info.json"),
     ]);
