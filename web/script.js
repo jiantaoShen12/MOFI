@@ -733,8 +733,8 @@ class KidneyViewer {
     if (this.loaded) return;
 
     const [trajRna, trajAtac, decorRna, decorAtac, bg, propsCont, selectionInfo] = await Promise.all([
-      loadJSON("demo_data/kidney/traj_sample_rna.json"),
-      loadJSON("demo_data/kidney/traj_sample_atac.json"),
+      loadJSON("demo_data/kidney/traj_sample_rna.json?v=09c01e8f"),
+      loadJSON("demo_data/kidney/traj_sample_atac.json?v=016e5cc6"),
       loadJSON("demo_data/kidney/decorative_traj_rna.json"),
       loadJSON("demo_data/kidney/decorative_traj_atac.json"),
       loadJSON("demo_data/kidney/background.json"),

@@ -418,16 +418,28 @@ def _reconstruct_latent_to_feature(Z: np.ndarray, bundle: PCABundle) -> np.ndarr
     return np.asarray(Z @ bundle.reconstruction + bundle.mean[None, :], dtype=np.float32)
 
 
-def _reconstruct_latent_series(latent_series: np.ndarray, bundle: PCABundle) -> np.ndarray:
-    latent_series = np.asarray(latent_series, dtype=np.float32)
-    if latent_series.ndim != 3:
-        raise ValueError(f"latent_series must be 3D, got shape={latent_series.shape}")
-    out = [_reconstruct_latent_to_feature(latent_series[i], bundle) for i in range(latent_series.shape[0])]
-    return np.stack(out, axis=0)
+@dataclass(frozen=True)
+class _PCAFeatureSeries:
+    """Decode a selected set of features for one time point at a time."""
+
+    latent: np.ndarray
+    reconstruction: np.ndarray
+    mean: np.ndarray
+
+    def select(self, columns: Sequence[int]) -> _PCAFeatureSeries:
+        return _PCAFeatureSeries(self.latent, self.reconstruction[:, columns], self.mean[columns])
+
+    def __len__(self) -> int:
+        return self.latent.shape[0]
+
+    def __getitem__(self, index: int) -> np.ndarray:
+        decoded = self.latent[index] @ self.reconstruction
+        decoded += self.mean
+        return np.asarray(decoded, dtype=np.float32)
 
 
 def _feature_matrix_to_marker_profile(
-    feature_series: np.ndarray,
+    feature_series: _PCAFeatureSeries,
     feature_names: Sequence[str],
     markers: Sequence[str],
     time_grid: Sequence[float],
@@ -443,17 +455,18 @@ def _feature_matrix_to_marker_profile(
     if len(marker_idx) == 0:
         return pd.DataFrame(columns=["time", "marker", "mean_expr", "expr_p40", "expr_p40", "expr_p60", "n_cells", "space", "source"])
 
+    marker_series = feature_series.select(marker_idx)
     weights_arr = None
     if weights_by_time is not None:
         weights_arr = np.asarray(weights_by_time, dtype=float)
-        if weights_arr.shape != np.asarray(feature_series).shape[:2]:
+        if weights_arr.shape != feature_series.latent.shape[:2]:
             raise ValueError(
-                f"weights_by_time shape {weights_arr.shape} mismatches feature_series shape {np.asarray(feature_series).shape}"
+                f"weights_by_time shape {weights_arr.shape} mismatches latent grid {feature_series.latent.shape[:2]}"
             )
 
     rows: List[Dict[str, Any]] = []
     for i, t in enumerate(time_grid):
-        vals = np.asarray(feature_series[i][:, marker_idx], dtype=np.float32)
+        vals = marker_series[i]
         wt = None if weights_arr is None else weights_arr[i]
         mean_expr = _weighted_row_mean(vals, wt)
         for j, (marker, val) in enumerate(zip(marker_used, mean_expr)):
@@ -652,15 +665,17 @@ def _build_ode_trajectory(
     model = model.to(device_t).eval()
     x0_t = torch.tensor(x0, dtype=torch.float32, device=device_t)
     t_eval = _safe_float_list(times)
-    points, weights = simulate_trajectory(
-        adata=adata,
-        model=model,
-        x0=x0_t,
-        sigma=0.0,
-        time=t_eval,
-        dt=float(dt),
-        device=device_t,
-    )
+    needs_gradients = bool({"score", "interaction"}.intersection(model.components))
+    with torch.set_grad_enabled(torch.is_grad_enabled() and needs_gradients):
+        points, weights = simulate_trajectory(
+            adata=adata,
+            model=model,
+            x0=x0_t,
+            sigma=0.0,
+            time=t_eval,
+            dt=float(dt),
+            device=device_t,
+        )
     x_traj = np.asarray(points, dtype=np.float32)
     w = np.asarray(weights, dtype=np.float32)
     if w.ndim == 3 and w.shape[-1] == 1:
@@ -1829,7 +1844,7 @@ def _build_program_profiles(
     pred_time_grid: np.ndarray,
     time_key: str,
     programs: Dict[str, List[str]],
-    main_feature_pred: np.ndarray,
+    main_feature_pred: _PCAFeatureSeries,
     main_feature_names: Sequence[str],
     main_feature_real: np.ndarray,
     main_feature_real_names: Sequence[str],
@@ -1845,6 +1860,7 @@ def _build_program_profiles(
         return empty, empty, missing
 
     pred_idx = [pred_lut[g] for g in valid_genes]
+    program_series = main_feature_pred.select(pred_idx)
     real_idx = [real_lut[g] for g in valid_genes]
     real_full = np.asarray(main_feature_real[:, real_idx], dtype=np.float32)
     ref_means = np.asarray(real_full.mean(axis=0), dtype=np.float32)
@@ -1855,14 +1871,14 @@ def _build_program_profiles(
     pred_weights_arr = None
     if pred_weights is not None:
         pred_weights_arr = np.asarray(pred_weights, dtype=float)
-        if pred_weights_arr.shape != np.asarray(main_feature_pred).shape[:2]:
+        if pred_weights_arr.shape != main_feature_pred.latent.shape[:2]:
             raise ValueError(
-                f"pred_weights shape {pred_weights_arr.shape} mismatches main_feature_pred shape {np.asarray(main_feature_pred).shape}"
+                f"pred_weights shape {pred_weights_arr.shape} mismatches latent grid {main_feature_pred.latent.shape[:2]}"
             )
 
     pred_rows: List[Dict[str, Any]] = []
     for i, t in enumerate(pred_time_grid):
-        pred_expr = np.asarray(main_feature_pred[i][:, pred_idx], dtype=np.float32)
+        pred_expr = program_series[i]
         pred_z_cell = (pred_expr - ref_means[None, :]) / ref_stds[None, :]
         wt = None if pred_weights_arr is None else pred_weights_arr[i]
         for program_name, genes in programs.items():
@@ -3147,7 +3163,7 @@ def _build_path_mask(
 
 def _run_wilcoxon_de(
     *,
-    decoded_by_time: List[np.ndarray],
+    decoded_by_time: _PCAFeatureSeries,
     features: Sequence[str],
     masks: List[np.ndarray],
     time_grid: np.ndarray,
@@ -3207,7 +3223,7 @@ def _run_wilcoxon_de(
 
 def _run_wilcoxon_de_last_vs_early(
     *,
-    decoded_by_time: List[np.ndarray],
+    decoded_by_time: _PCAFeatureSeries,
     features: Sequence[str],
     masks: List[np.ndarray],
     time_grid: np.ndarray,
@@ -3342,8 +3358,8 @@ def run_key_molecule_analysis(
     path_classifier_space: str,
     main_bundle: PCABundle,
     sub_bundle: PCABundle,
-    main_feature_pred: np.ndarray,
-    sub_feature_pred: np.ndarray,
+    main_feature_pred: _PCAFeatureSeries,
+    sub_feature_pred: _PCAFeatureSeries,
     cfg: Dict[str, Any],
     programs: Dict[str, List[str]],
     prior_targets: Sequence[str],
@@ -3397,16 +3413,6 @@ def run_key_molecule_analysis(
     main_var_missing = sorted(set(main_var_panel) - set(main_var_found))
     sec_var_missing = sorted(set(sec_var_panel) - set(sec_var_found))
 
-    main_var_decoded = []
-    if main_var_found:
-        main_var_idx = [main_lut[g] for g in main_var_found]
-        main_var_decoded = [np.asarray(main_feature_pred[i][:, main_var_idx], dtype=np.float32) for i in range(main_feature_pred.shape[0])]
-
-    sec_var_decoded = []
-    if sec_var_found:
-        sec_var_idx = [sub_lut[g] for g in sec_var_found]
-        sec_var_decoded = [np.asarray(sub_feature_pred[i][:, sec_var_idx], dtype=np.float32) for i in range(sub_feature_pred.shape[0])]
-
     if de_mode == "last_vs_early":
         target_times = _normalize_float_list(de_contrast_cfg.get("target_times", []))
         if not target_times:
@@ -3421,7 +3427,8 @@ def run_key_molecule_analysis(
         target_times = []
         reference_times = []
 
-    if main_var_decoded:
+    if main_var_found:
+        main_var_decoded = main_feature_pred.select([main_lut[g] for g in main_var_found])
         if de_mode == "last_vs_early":
             de_main_var_df = _run_wilcoxon_de_last_vs_early(
                 decoded_by_time=main_var_decoded,
@@ -3449,7 +3456,8 @@ def run_key_molecule_analysis(
     else:
         de_main_var_df = pd.DataFrame(columns=["time", "modality", "feature", "stat", "p_value", "p_adj", "log2fc", "pct_path", "pct_bg", "direction", "is_significant"])
 
-    if sec_var_decoded:
+    if sec_var_found:
+        sec_var_decoded = sub_feature_pred.select([sub_lut[g] for g in sec_var_found])
         if de_mode == "last_vs_early":
             de_sec_var_df = _run_wilcoxon_de_last_vs_early(
                 decoded_by_time=sec_var_decoded,
@@ -3560,8 +3568,8 @@ def analyze_dense_time_predictions(
         sub_bundle.var_names,
     )
 
-    main_feature_pred = _reconstruct_latent_series(main_latent, main_bundle)
-    sub_feature_pred = _reconstruct_latent_series(sub_latent, sub_bundle)
+    main_feature_pred = _PCAFeatureSeries(main_latent, main_bundle.reconstruction, main_bundle.mean)
+    sub_feature_pred = _PCAFeatureSeries(sub_latent, sub_bundle.reconstruction, sub_bundle.mean)
     if main_bundle.x_before_pca is not None and int(main_bundle.x_before_pca.shape[0]) == int(main_proc.n_obs):
         main_feature_real = np.asarray(main_bundle.x_before_pca, dtype=np.float32)
     else:
