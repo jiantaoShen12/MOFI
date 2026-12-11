@@ -18,6 +18,8 @@ conda activate mofi
 python -m pip install torch==2.6.0+cu124 --index-url https://download.pytorch.org/whl/cu124
 ```
 
+If the CUDA wheel download times out, download the matching Python 3.10 wheel for your platform and verify its SHA-256 against the official index. Install the downloaded wheel with `python -m pip install <wheel-path>` before installing the remaining requirements. [PyTorch CUDA 12.4 wheel index](https://download.pytorch.org/whl/cu124/torch/)
+
 Install the pinned dependencies on Windows.
 
 ```bash
@@ -49,9 +51,18 @@ Run one notebook at a time so the kernel can release the model and arrays before
 
 ```bash
 python scripts/execute_notebook.py notebooks/00_simulation_training_and_figure2.ipynb
+python scripts/execute_notebook.py notebooks/01_gse213152_and_figure3.ipynb
+python scripts/execute_notebook.py notebooks/02_hspc_31800_and_figure4.ipynb
+python scripts/execute_notebook.py notebooks/03_human_organoid_and_figure5.ipynb
+python scripts/execute_notebook.py notebooks/04_cortical_development_and_figure6.ipynb
 ```
 
-In JupyterLab, launch `python -m jupyterlab` from the repository root and select the Python kernel for this environment. Analysis outputs are saved in `results/`.
+To run the notebooks interactively, register the active environment's kernel and open JupyterLab from the repository root. Select **Python (MOFI)** in the notebook kernel menu. Use **Run All Cells** and shut down the kernel when the notebook finishes. Analysis outputs are saved in `results/`.
+
+```bash
+python -m ipykernel install --sys-prefix --name mofi --display-name "Python (MOFI)"
+python -m jupyterlab
+```
 
 | Notebook | Analysis |
 | --- | --- |
@@ -95,7 +106,7 @@ Paths below are relative to the repository root.
 
 ## Interactive examples
 
-The [web demo](https://jiantaoshen12.github.io/MOFI/) shows simulated and kidney organoid trajectories. To view it locally, run this command from the repository root:
+The [web demo](https://jiantaoshen12.github.io/MOFI/) renders simulation and kidney organoid trajectories and transformation maps from the JSON files in `web/demo_data/`. To reproduce the interactive examples locally, start the site from the repository root with:
 
 ```bash
 python -m http.server 8000 --directory web
