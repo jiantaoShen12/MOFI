@@ -25,6 +25,10 @@ The release includes the fitted cell-type classifiers. For brain organoids, the 
 
 The kidney ATAC UMAP includes the 50-dimensional reference data, search index and fitted 2D embedding used for projection.
 
+### HSPC transformation UMAPs in Fig. 4D–E
+
+[figure4de_masp_programs.csv](figure4de_masp_programs.csv) contains the archived MasP UMAP coordinates, the L2 norm of each 50-component response vector, and the reference class assignments for 2,000 RNA genes and 103 proteins. The archived UMAPs used five neighbors, min_dist 0.05 and seed 42. Notebook 02 refits K-means on these coordinates and ranks each class by its mean response norm. The RNA panel displays the top six of ten classes, and the protein panel displays all six. This replay covers the scatter plots in Fig. 4D (left) and Fig. 4E. Fig. 4D's right-hand enrichment network appears in the manuscript figure only.
+
 ### Fig. 5 developmental programs and PRTG
 
 [figure5b_program_scores.csv](figure5b_program_scores.csv) contains the original per-assay program scores used to construct the manuscript Fig. 5B. It contains observations at all ten sampled stages and reconstructions at nineteen model times. The three programs are scored separately in RNA expression and ATAC gene activity, using the gene sets for each assay in [the analysis configuration](../configs/analysis/ho.yaml). Fig. 5B takes the arithmetic mean of the two z-scores for each program, time and source (observed or reconstructed).
