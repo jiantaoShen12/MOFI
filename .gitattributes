@@ -3,3 +3,4 @@ paper_data/umap/** -text
 paper_data/SHA256SUMS text eol=lf
 paper_data/figure5b_program_scores.csv text eol=lf
 paper_data/figure4de_masp_programs.csv text eol=lf
+paper_data/figure5c_prtg.csv text eol=lf

@@ -19,6 +19,8 @@ os.environ.setdefault("JUPYTER_RUNTIME_DIR", str(ROOT / ".cache" / "jupyter" / "
 os.environ.setdefault("IPYTHONDIR", str(ROOT / ".cache" / "ipython"))
 for key in ("JUPYTER_CONFIG_DIR", "JUPYTER_DATA_DIR", "JUPYTER_RUNTIME_DIR", "IPYTHONDIR"):
     Path(os.environ[key]).mkdir(parents=True, exist_ok=True)
+for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS", "LOKY_MAX_CPU_COUNT"):
+    os.environ.setdefault(key, "1")
 
 import nbformat
 from nbclient import NotebookClient
@@ -41,6 +43,11 @@ def main() -> None:
     notebook_path = args.notebook.resolve()
     nb = nbformat.read(notebook_path, as_version=4)
     print(f"EXECUTING {notebook_path.name}", flush=True)
+
+    def log_cell_start(cell, cell_index):
+        if cell.cell_type == "code":
+            print(f"  Running cell {cell_index + 1}/{len(nb.cells)}", flush=True)
+
     client = NotebookClient(
         nb,
         timeout=args.timeout,
@@ -48,6 +55,7 @@ def main() -> None:
         resources={"metadata": {"path": str(ROOT)}},
         allow_errors=False,
         record_timing=True,
+        on_cell_start=log_cell_start,
     )
     client.execute()
     output = args.output or ROOT / "results" / "executed" / notebook_path.name

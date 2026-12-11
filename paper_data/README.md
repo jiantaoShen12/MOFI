@@ -33,7 +33,7 @@ The kidney ATAC UMAP includes the 50-dimensional reference data, search index an
 
 [figure5b_program_scores.csv](figure5b_program_scores.csv) contains the original per-assay program scores used to construct the manuscript Fig. 5B. It contains observations at all ten sampled stages and reconstructions at nineteen model times. The three programs are scored separately in RNA expression and ATAC gene activity, using the gene sets for each assay in [the analysis configuration](../configs/analysis/ho.yaml). Fig. 5B takes the arithmetic mean of the two z-scores for each program, time and source (observed or reconstructed).
 
-The [brain organoid notebook](../notebooks/03_human_organoid_and_figure5.ipynb) computes those means from the public score table and displays the manuscript panel. Fig. 5C uses the released fit by default. For the manuscript Fig. 5C, set `MOFI_FIGURE5_ARCHIVE` to a directory containing `daily_latent_means.csv` and `prtg_decoders.csv` from the 63-source fit.
+The [brain organoid notebook](../notebooks/03_human_organoid_and_figure5.ipynb) computes the means and redraws Fig. 5B from the public scores. It redraws the manuscript Fig. 5C from [figure5c_prtg.csv](figure5c_prtg.csv), which contains the observed and predicted values at the ten stages of the 63-source fit. The optional MOFI_FIGURE5_ARCHIVE environment variable points to a local copy of the archived population means and PCA loadings.
 
 ### Cortical Fig. 6 perturbation
 
